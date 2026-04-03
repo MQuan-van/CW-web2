@@ -38,14 +38,19 @@ export default {
     console.log('Current user:', currentUser);
     if (currentUser) {
       this.problem.UserId = currentUser._id || '';
-      // this.problem.fullName = currentUser.fullName || '';
+      this.problem.fullName = currentUser.fullName || '';
     }
   },
   methods: {
     async submitProblem() {
       try {
+        const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+
+        this.problem.Status = 'Pending';
+        // this.problem.UserId = currentUser ? currentUser._id : '';
+        // this.problem.fullName = currentUser ? currentUser.fullName : '';
+        // console.log('Problem submitted:', this.problem);
         await api.createWord(this.problem);
-        console.log('Problem submitted:', this.problem);
         this.flash('Problem submitted successfully!', 'success');
         this.$router.push('/words');
       } catch (error) {

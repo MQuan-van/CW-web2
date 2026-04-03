@@ -22,6 +22,7 @@ const VocabSchema = new Schema(
             type: String,
             required: 'UserId cannot be blank' 
         }
+
     },
         { collection:'vocab' }
 );

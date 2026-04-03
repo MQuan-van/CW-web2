@@ -15,7 +15,7 @@
           <router-link v-else to="/submit-problem" class="item">
             Submit New Problem
           </router-link>
-          <div class ="right menu nav-right">
+          <div class ="right menu nav-right"> 
             <div class = "item user-fullname" v-if="user && user.fullName">
               {{ user.fullName }}
             </div>

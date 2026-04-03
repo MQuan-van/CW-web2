@@ -163,28 +163,26 @@ button.positive.ui.button {
 }
 
 .back-btn {
-  flex: 0.35;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 50px;
-  padding: 0 22px;
-  border-radius: 14px;
-  background: #ffffff;
-  color: #374151;
-  font-size: 15px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  border: 1px solid #d1d5db;
+  border: 1px solid #2563eb;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
   transition: all 0.2s ease;
-  white-space: nowrap;
 }
 
 .back-btn:hover {
-  background: #dbeafe;
-  color: #1e40af;
-  border-color: #93c5fd;
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
   transform: translateY(-1px);
 }
 .form-page {

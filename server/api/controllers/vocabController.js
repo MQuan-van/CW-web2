@@ -51,4 +51,3 @@ exports.submit_problem = function(req, res) {
         data: req.body
     });
 };
-

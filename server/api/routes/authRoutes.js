@@ -6,4 +6,8 @@ module.exports = function(app) {
 
   app.route('/login')
     .post(auth.login);
+
+  app.route('/user/:id')
+    .get(auth.getUser);
 };
+

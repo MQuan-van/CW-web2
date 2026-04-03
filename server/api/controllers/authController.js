@@ -34,3 +34,19 @@ exports.login = async function(req, res) {
     res.status(500).json({ message: err.message });
   }
 };
+// new 
+exports.getUser = async function(req, res) {
+  try {
+    // console.log('Get user called with ID:', req.params.id);
+    const user = await User.findById(req.params.id);
+    // console.log('User found:', user);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.json(user);
+  } catch (err) {
+    console.error('Error fetching user:', err);
+    res.status(500).json({ message: err.message });
+  }
+};
