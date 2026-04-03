@@ -52,7 +52,7 @@ export default {
 
       localStorage.setItem('user', JSON.stringify(userData));
       this.flash('Login successful!', 'success');
-      this.$router.push('/words');
+      this.$router.push('/problems');
     }
   }
 };

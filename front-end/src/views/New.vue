@@ -1,24 +1,24 @@
 <template>
   <div>
-     <word-form @createOrUpdate="createOrUpdate"></word-form>
+     <problem-form @createOrUpdate="createOrUpdate"></problem-form>
   </div>
 </template>
 
 <script>
-import  WordForm from '../components/WordForm.vue';
+import  ProblemForm from '../components/ProblemForm.vue';
 import { api } from '../helpers/helpers';
 
 export default {
   name: "new-issue",
   components: {
-    'word-form': WordForm
+    'problem-form': ProblemForm
   },
 
   methods: {
-    createOrUpdate: async function(word){
-      const res = await api.createWord(word);
-      this.flash('Word created successfully!','success');
-      this.$router.push(`/words/`);
+    createOrUpdate: async function(problem){
+      const res = await api.createProblem(problem);
+      this.flash('Problem created successfully!','success');
+      this.$router.push(`/problems/`);
     }
   }
 };

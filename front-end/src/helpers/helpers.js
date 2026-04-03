@@ -1,54 +1,3 @@
-// import axios from "axios";
-// import Vue from 'vue';
-// import VueFlashMessage from 'vue-flash-message';
-// import 'vue-flash-message/dist/vue-flash-message.min.css';
-
-// Vue.use(VueFlashMessage, {
-//     messageOptions: {
-//         timeout: 3000,
-//         pauseOnInteract: true
-//     }
-// });
-
-// const vm = new Vue();
-// const baseURL = 'http://localhost:3000/words/';
-// const authURL = 'http://localhost:3000/';
-
-// const handleError = fn =>(...params) => 
-//     fn(...params).catch(error => {
-//     vm.flash(`${error.response.status}:${error.response.statusText}`,'error');
-//     });
-
-// export const api = {
-//     getWord: handleError(async id=> {
-//         const res = await axios.get(baseURL + id);
-//         return res.data;
-//     }),
-//     getWords: handleError(async () => {
-//         const res = await axios.get(baseURL);
-//         return res.data;
-//     }),
-//     deleteWord: handleError(async id => {
-//         await axios.delete(baseURL + id);
-//     }),
-//     createWord: handleError(async payload => {
-//         const res = await axios.post(baseURL, payload);
-//         return res.data;
-//     }),
-//     updateWord: handleError(async payload => {
-//         const res = await axios.put(baseURL + payload._id, payload);
-//         return res.data;
-//     }),
-//     register: handleError(async payload => {
-//         const res = await axios.post(authURL + 'register', payload);
-//         return res.data;
-//     }),
-
-//     login: handleError(async payload => {
-//         const res = await axios.post(authURL + 'login', payload);
-//         return res.data;
-//     })
-// };
 import axios from "axios";
 import Vue from 'vue';
 import VueFlashMessage from 'vue-flash-message';
@@ -62,7 +11,7 @@ Vue.use(VueFlashMessage, {
 });
 
 const vm = new Vue();
-const baseURL = 'http://localhost:3000/words/';
+const baseURL = 'http://localhost:3000/problems/';
 const authURL = 'http://localhost:3000/';
 
 const handleError = fn => async (...params) => {
@@ -77,7 +26,7 @@ const handleError = fn => async (...params) => {
 };
 
 export const api = {
-  getWord: handleError(async id => {
+  getProblem: handleError(async id => {
     const res = await axios.get(baseURL + id);
     return res.data;
   }),
@@ -85,21 +34,21 @@ export const api = {
     const res = await axios.get(authURL + 'user/' + id);
     return res.data;
   }),
-  getWords: handleError(async () => {
+  getProblems: handleError(async () => {
     const res = await axios.get(baseURL);
     return res.data;
   }),
 
-  deleteWord: handleError(async id => {
+  deleteProblem: handleError(async id => {
     await axios.delete(baseURL + id);
   }),
 
-  createWord: handleError(async payload => {
+  createProblem: handleError(async payload => {
     const res = await axios.post(baseURL, payload);
     return res.data;
   }),
 
-  updateWord: handleError(async payload => {
+  updateProblem: handleError(async payload => {
     const res = await axios.put(baseURL + payload._id, payload);
     return res.data;
   }),

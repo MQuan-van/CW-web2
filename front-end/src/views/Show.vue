@@ -1,7 +1,7 @@
 <template>
   <div class="show-page">
     <div class="page-actions">
-      <router-link to="/words" class="back-btn">Back to List</router-link>
+      <router-link to="/problems" class="back-btn">Back to List</router-link>
     </div>
 
     <div class="show-card">
@@ -11,28 +11,28 @@
         <div class="ui label">
           Issue Code
         </div>
-        <input type="text" readonly :value="word.Id" />
+        <input type="text" readonly :value="problem.Id" />
       </div>
 
       <div class="ui labeled input fluid">
         <div class="ui label">
           Description
         </div>
-        <input type="text" readonly :value="word.Description" />
+        <input type="text" readonly :value="problem.Description" />
       </div>
 
       <div class="ui labeled input fluid">
         <div class="ui label">
           Solution
         </div>
-        <input type="text" readonly :value="word.Solution" />
+        <input type="text" readonly :value="problem.Solution" />
       </div>
 
-      <div class="ui labeled input fluid status-row">
+      <div class="ui labeled input fluid" :class="statusClass">
         <div class="ui label">
           Status
         </div>
-        <input type="text" readonly :value="word.Status" />
+        <input type="text" readonly :value="problem.Status" />
       </div>
 
       <div class="section-divider">
@@ -43,14 +43,14 @@
         <div class="ui label">
           Submitted By
         </div>
-        <input type="text" readonly :value="word.UserId" />
+        <input type="text" readonly :value="problem.UserId" />
       </div>
 
       <div class="ui labeled input fluid">
         <div class="ui label">
           Submitter's Name
         </div>
-        <input type="text" readonly :value="word.fullName" />
+        <input type="text" readonly :value="problem.fullName" />
       </div>
     </div>
   </div>
@@ -62,7 +62,7 @@
     name: "show",
     data() {
       return {
-        word: {
+        problem: {
           Id: "",
           Description: "",
           Solution: "",
@@ -73,14 +73,26 @@
       };
     },
     async mounted() {
-      this.word = await api.getWord(this.$route.params.id); // co 5 cai
-      // // const user = await api.getUser(this.word.UserId);
-      // // this.word.fullName = user.fullName;
-      console.log('word data:', this.word.UserId);
-      const user = await api.getUser(this.word.UserId); 
-      // this.word.fullName = user.fullName;
+      const problem = await api.getProblem(this.$route.params.id); // co 5 cai  
+      console.log("Problem data:", problem);
+      const user = await api.getUser(problem.UserId); 
+      // this.problem.fullName = user.fullName;
       console.log('User data:', user);
-      this.word.fullName = user.fullName;
+      this.problem.Id = problem.Id;
+      this.problem.Description = problem.Description;   
+      this.problem.Solution = problem.Solution;
+      this.problem.Status = problem.Status;
+      this.problem.UserId = problem.UserId;
+      this.problem.fullName = user.fullName;
+      console.log('Updated problem data with fullName:', this.problem); 
+    },
+    computed: {
+      statusClass() {
+        if (this.problem.Status === 'Accept') return 'status-accept';
+        if (this.problem.Status === 'Pending') return 'status-pending';
+        if (this.problem.Status === 'Denied') return 'status-denied';
+        return '';
+      }
     }
   };
   </script>
@@ -186,10 +198,21 @@
   border-color: #cbd5e1;
 }
 
-/* ĐỂ NGOÀI media query thì desktop mới ăn */
-.ui.labeled.input.fluid.status-row > input {
+.ui.labeled.input.fluid.status-accept > input {
   background: #dff3e7 !important;
   color: #15803d !important;
+  font-weight: 700 !important;
+}
+
+.ui.labeled.input.fluid.status-pending > input {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  font-weight: 700 !important;
+}
+
+.ui.labeled.input.fluid.status-denied > input {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
   font-weight: 700 !important;
 }
 

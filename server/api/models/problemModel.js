@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
-const VocabSchema = new Schema(
+const ProblemSchema = new Schema(
     {
         Id :{
             type: String,
@@ -24,6 +24,6 @@ const VocabSchema = new Schema(
         }
 
     },
-        { collection:'vocab' }
+        { collection:'problem' }
 );
-module.exports = mongoose.model('Vocab', VocabSchema);
+module.exports = mongoose.model('Problem', ProblemSchema);

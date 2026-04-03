@@ -5,11 +5,11 @@ const bodyParser = require('body-parser');
 
 const app = express();
 
-global.Vocab = require('./api/models/vocabModel');
+global.Problem = require('./api/models/problemModel');
 global.Users = require('./api/models/userModel');
 const User = mongoose.model('Users');
 
-const routes = require('./api/routes/vocabRoutes');
+const routes = require('./api/routes/ProblemRoutes');
 const authRoutes = require('./api/routes/authRoutes');
 
 mongoose.Promise = global.Promise;
@@ -29,7 +29,6 @@ authRoutes(app);
 
 async function fixUserRoles() {
   try {
-    // Update users with 'staff' role to 'user'
     await User.updateMany(
       { role: 'staff' },
       { role: 'user' }
@@ -65,16 +64,6 @@ async function ensureAdminAccount() {
     console.log('Error creating default admin:', error.message);
   }
 }
-
-
-// app.use((req, res) => {
-//   res.status(404).send({ url: `${req.originalUrl} not found` });
-// });
-
-// app.listen(port, () => {
-//   console.log(`Server started on port ${port}`);
-// });
-// ensureAdminAccount();
 app.use((req, res) => {
   res.status(404).send({ url: `${req.originalUrl} not found` });
 });

@@ -47,12 +47,9 @@ export default {
         const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
 
         this.problem.Status = 'Pending';
-        // this.problem.UserId = currentUser ? currentUser._id : '';
-        // this.problem.fullName = currentUser ? currentUser.fullName : '';
-        // console.log('Problem submitted:', this.problem);
-        await api.createWord(this.problem);
+        await api.createProblem(this.problem);
         this.flash('Problem submitted successfully!', 'success');
-        this.$router.push('/words');
+        this.$router.push('/problems');
       } catch (error) {
         this.flash('Failed to submit problem.', 'error');
       }

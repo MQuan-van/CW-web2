@@ -1,13 +1,13 @@
 
 <template>
-  <div class="words-page">
-    <div class="words-card">
-      <div class="words-header">
+  <div class="problems-page">
+    <div class="problems-card">
+      <div class="problems-header">
         <h2 class="ui header">List of Problems</h2>
-        <p class="words-subtitle">Manage and review helpdesk problem records.</p>
+        <p class="problems-subtitle">Manage and review helpdesk problem records.</p>
       </div>
 
-      <table class="ui celled table words-table">
+      <table class="ui celled table problems-table">
         <thead>
           <tr>
             <th>Issue Code</th>
@@ -20,30 +20,30 @@
         </thead>
 
         <tbody>
-          <tr v-for="word in words" :key="word._id">
-            <td class="issue-code">{{ word.Id }}</td>
-            <td class="description-cell">{{ word.Description }}</td>
+          <tr v-for="problem in problems" :key="problem._id">
+            <td class="issue-code">{{ problem.Id }}</td>
+            <td class="description-cell">{{ problem.Description }}</td>
 
             <td v-if="isAdmin">
-              <span class="status-badge" :class="getStatusClass(word.Status)">
-                {{ word.Status }}
+              <span class="status-badge" :class="getStatusClass(problem.Status)">
+                {{ problem.Status }}
               </span>
             </td>
 
             <td>
-              <router-link :to="{ name: 'show', params: { id: word._id } }">
+              <router-link :to="{ name: 'show', params: { id: problem._id } }">
                 Show
               </router-link>
             </td>
 
             <td v-if="isAdmin">
-              <router-link :to="{ name: 'edit', params: { id: word._id } }">
+              <router-link :to="{ name: 'edit', params: { id: problem._id } }">
                 Edit
               </router-link>
             </td>
 
             <td v-if="isAdmin">
-              <a href="#" @click.prevent="deleteWord(word._id)">Delete</a>
+              <a href="#" @click.prevent="deleteProblem(problem._id)">Delete</a>
             </td>
           </tr>
         </tbody>
@@ -56,10 +56,10 @@
 import { api } from '../helpers/helpers';
 
 export default {
-  name: 'words',
+  name: 'problems',
   data() {
     return {
-      words: []
+      problems: []
     };
   },
   computed: {
@@ -71,20 +71,20 @@ export default {
     }
   },
   async mounted() {
-    const data = await api.getWords();
+    const data = await api.getProblems();
     if (data) {
-      this.words = data;
+      this.problems = data;
     }
   },
   methods: {
-    async deleteWord(id) {
+    async deleteProblem(id) {
       if (!this.isAdmin) return;
 
       const confirmed = window.confirm('Are you sure you want to delete this problem?');
       if (!confirmed) return;
 
-      await api.deleteWord(id);
-      this.words = this.words.filter(word => word._id !== id);
+      await api.deleteProblem(id);
+      this.problems = this.problems.filter(problem => problem._id !== id);
       this.flash('Problem deleted successfully!', 'success');
     },
     getStatusClass(status) {
@@ -101,13 +101,13 @@ export default {
 </script>
 
 <style scoped>
-.words-page {
+.problems-page {
   width: 100%;
   padding: 24px 0;
   background: #f3f6fb;
 }
 
-.words-card {
+.problems-card {
   width: calc(100vw - 80px);
   max-width: none;
   margin: 0 auto;
@@ -118,22 +118,22 @@ export default {
   border: 2px solid #d9e0e8;
 }
 
-.words-header {
+.problems-header {
   margin-bottom: 20px;
 }
 
-.words-header .ui.header {
+.problems-header .ui.header {
   margin-bottom: 6px;
   font-size: 32px;
 }
 
-.words-subtitle {
+.problems-subtitle {
   margin: 0;
   color: #6b7280;
   font-size: 14px;
 }
 
-.words-table {
+.problems-table {
   width: 100%;
   table-layout: fixed;
   border-collapse: separate;
@@ -144,19 +144,19 @@ export default {
   background: #ffffff;
 }
 
-.words-table thead th {
+.problems-table thead th {
   background: #f8fafc !important;
   color: #374151 !important;
   font-weight: 700;
   font-size: 14px;
 }
 
-.words-table tbody tr:hover {
+.problems-table tbody tr:hover {
   background: #fafcff;
 }
 
-.words-table td,
-.words-table th {
+.problems-table td,
+.problems-table th {
   padding: 18px 16px !important;
   vertical-align: middle !important;
   border-right: 1px solid #d8dee8 !important;
@@ -164,28 +164,28 @@ export default {
 }
 
 /* chỉnh độ rộng từng cột */
-.words-table th:nth-child(1),
-.words-table td:nth-child(1) {
+.problems-table th:nth-child(1),
+.problems-table td:nth-child(1) {
   width: 24%;
 }
 
-.words-table th:nth-child(2),
-.words-table td:nth-child(2) {
+.problems-table th:nth-child(2),
+.problems-table td:nth-child(2) {
   width: 40%;
 }
 
-.words-table th:nth-child(3),
-.words-table td:nth-child(3) {
+.problems-table th:nth-child(3),
+.problems-table td:nth-child(3) {
   width: 8%;
   text-align: center;
 }
 
-.words-table th:nth-child(4),
-.words-table td:nth-child(4),
-.words-table th:nth-child(5),
-.words-table td:nth-child(5),
-.words-table th:nth-child(6),
-.words-table td:nth-child(6) {
+.problems-table th:nth-child(4),
+.problems-table td:nth-child(4),
+.problems-table th:nth-child(5),
+.problems-table td:nth-child(5),
+.problems-table th:nth-child(6),
+.problems-table td:nth-child(6) {
   width: 5%;
   text-align: center;
 }
@@ -233,21 +233,21 @@ export default {
   font-size: 15px;
 }
 
-.words-table a {
+.problems-table a {
   color: #2563eb;
   font-weight: 500;
   text-decoration: none;
 }
 
-.words-table a:hover {
+.problems-table a:hover {
   text-decoration: underline;
 }
-.words-table th:last-child,
-.words-table td:last-child {
+.problems-table th:last-child,
+.problems-table td:last-child {
   border-right: none !important;
 }
 
-.words-table tbody tr:last-child td {
+.problems-table tbody tr:last-child td {
   border-bottom: none !important;
 }
 

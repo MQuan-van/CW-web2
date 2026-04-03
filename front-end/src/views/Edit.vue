@@ -1,40 +1,38 @@
 <template>
   <div>
-    <h1>Edit Word</h1>
-     <word-form @createOrUpdate="createOrUpdate" :word="this.word"></word-form>
+    <h1>Edit Problem</h1>
+     <problem-form @createOrUpdate="createOrUpdate" :problem="this.problem"></problem-form>
   </div>
 </template>
 
 <script>
-import WordForm from '../components/WordForm.vue';
+import ProblemForm from '../components/ProblemForm.vue';
 import { api } from '../helpers/helpers';
 
 export default {
   name: "edit",
   components: {
-    'word-form': WordForm
+    'problem-form': ProblemForm
   },
   data: function() {
     return {
-      word: {
+      problem: {
         Id: "",
         Description: "",
         Solution: "",
         Status: ""
-
       }
     };
   },
   async mounted(){
-      this.word = await api.getWord(this.$route.params.id);
+      this.problem = await api.getProblem(this.$route.params.id);
   },
   methods : {
-    createOrUpdate: async function (word){
-      await api.updateWord(word);
-      this.flash('Word updated successfully!','success');
-      // this.$router.push(`/words/show/${word._id}`);
-      this.$router.push(`/words`);
-
+    createOrUpdate: async function (problem){
+      await api.updateProblem(problem);
+      this.flash('Problem updated successfully!','success');
+      // this.$router.push(`/problems/show/${problem._id}`);
+      this.$router.push(`/problems`);
     }
   }
 };

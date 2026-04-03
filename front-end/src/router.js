@@ -1,7 +1,7 @@
 import Vue from 'vue';
 import Router from 'vue-router';
 import Home from './views/Home.vue';
-import Words from './views/Words.vue';
+import Problem from './views/Problems.vue';
 import New from './views/New.vue';
 import Show from './views/Show.vue';
 import Edit from './views/Edit.vue';
@@ -25,13 +25,13 @@ const router = new Router({
       component: Home
     },
     {
-      path: '/words',
-      name: 'words',
-      component: Words,
+      path: '/problems',
+      name: 'problems',
+      component: Problem,
       meta: { requiresAuth: true }
     },
     {
-      path: '/words/new',
+      path: '/problems/new',
       name: 'new',
       component: New,
       meta: { requiresAuth: true, requiresAdmin: true }
@@ -44,13 +44,13 @@ const router = new Router({
     },
 
     {
-      path: '/words/show/:id',
+      path: '/problems/show/:id',
       name: 'show',
       component: Show,
       meta: { requiresAuth: true }
     },
     {
-      path: '/words/edit/:id',
+      path: '/problems/edit/:id',
       name: 'edit',
       component: Edit,
       meta: { requiresAuth: true, requiresAdmin: true }
@@ -83,14 +83,14 @@ router.beforeEach((to, from, next) => {
   }
 
   if (to.matched.some(record => record.meta.requiresAdmin) && !isAdmin) {
-    return next('/words');
+    return next('/problems');
   }
   if (to.meta.requiresAuth && !user) {
     return next('/login');
   }
 
   if (to.meta.requiresAdmin && (!user || user.role !== 'admin')) {
-    return next('/words');
+    return next('/problems');
   }
 
   next();
