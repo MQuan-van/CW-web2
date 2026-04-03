@@ -1,37 +1,58 @@
 <template>
-    <div>
-      <h1>Show Issue</h1>
+  <div class="show-page">
+    <div class="page-actions">
+      <router-link to="/words" class="back-btn">Back to List</router-link>
+    </div>
+
+    <div class="show-card">
+      <h1>Problem Details</h1>
+
       <div class="ui labeled input fluid">
         <div class="ui label">
           Issue Code
         </div>
-        <input type="text" readonly  :value="word.Id"/>
-      </div>
-      <div class="ui labeled input fluid">
-        <div class="ui label">
-           Description
-        </div>
-        <input type="text" readonly  :value="word.Description"/>
+        <input type="text" readonly :value="word.Id" />
       </div>
 
       <div class="ui labeled input fluid">
         <div class="ui label">
-           Solution
+          Description
         </div>
-        <input type="text" readonly  :value="word.Solution"/>
+        <input type="text" readonly :value="word.Description" />
       </div>
+
       <div class="ui labeled input fluid">
         <div class="ui label">
-           Status
+          Solution
         </div>
-        <input type="text" readonly  :value="word.Status"/>
+        <input type="text" readonly :value="word.Solution" />
+      </div>
+
+      <div class="ui labeled input fluid">
+        <div class="ui label">
+          Status
+        </div>
+        <input type="text" readonly :value="word.Status" />
+      </div>
+
+      <div class="ui labeled input fluid">
+        <div class="ui label">
+          Submitted By
+        </div>
+        <input type="text" readonly :value="word.UserId" />
+      </div>
+
+      <div class="ui labeled input fluid">
+        <div class="ui label">
+          Submitter's Name
+        </div>
+        <input type="text" readonly :value="word.fullName" />
+      </div>
     </div>
   </div>
-
 </template>
-
   
-  <script>
+<script>
   import { api } from '../helpers/helpers';
   export default {
     name: "show",
