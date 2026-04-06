@@ -21,11 +21,11 @@
         <input type="text" readonly :value="problem.Description" />
       </div>
 
-      <div class="ui labeled input fluid">
+      <div class="ui labeled input fluid solution-row">
         <div class="ui label">
           Solution
         </div>
-        <input type="text" readonly :value="problem.Solution" />
+        <textarea type="text" readonly :value="problem.Solution"></textarea>
       </div>
 
       <div class="ui labeled input fluid" :class="statusClass">
@@ -77,7 +77,7 @@
       console.log("Problem data:", problem);
       const user = await api.getUser(problem.UserId); 
       // this.problem.fullName = user.fullName;
-      console.log('User data:', user);
+      // console.log('User data:', user);
       this.problem.Id = problem.Id;
       this.problem.Description = problem.Description;   
       this.problem.Solution = problem.Solution;
@@ -175,6 +175,7 @@
   border-right: 1px solid #dbe2ea !important;
   box-shadow: none !important;
   min-height: 56px;
+  align-items: center !important;
 }
 
 .ui.labeled.input.fluid > input {
@@ -189,7 +190,31 @@
   font-weight: 500;
   box-sizing: border-box;
 }
+.ui.labeled.input.fluid.solution-row > .ui.label {
+  align-items: flex-start !important;
+  padding-top: 16px !important;
+}
 
+.ui.labeled.input.fluid.solution-row > textarea {
+  width: 100% !important;
+  min-height: 130px;
+  padding: 14px 16px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  box-sizing: border-box;
+  resize: vertical;
+  outline: none;
+  white-space: pre-wrap;
+}
+
+.ui.labeled.input.fluid.solution-row > textarea[readonly] {
+  cursor: default;
+}
 .ui.labeled.input.fluid > input[readonly] {
   cursor: default;
 }
@@ -223,6 +248,10 @@
 
   .show-card h1 {
     font-size: 30px;
+  }
+
+  .ui.labeled.input.fluid.solution-row > textarea {
+    min-height: 110px;
   }
 
   .ui.labeled.input.fluid {

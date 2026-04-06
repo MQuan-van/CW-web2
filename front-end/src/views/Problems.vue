@@ -31,19 +31,19 @@
             </td>
 
             <td>
-              <router-link :to="{ name: 'show', params: { id: problem._id } }">
+              <router-link class="action-link show-link" :to="{ name: 'show', params: { id: problem._id } }">
                 Show
               </router-link>
             </td>
 
             <td v-if="isAdmin">
-              <router-link :to="{ name: 'edit', params: { id: problem._id } }">
+              <router-link class="action-link edit-link" :to="{ name: 'edit', params: { id: problem._id } }">
                 Edit
               </router-link>
             </td>
 
             <td v-if="isAdmin">
-              <a href="#" @click.prevent="deleteProblem(problem._id)">Delete</a>
+              <a href="#" class="action-link delete-link" @click.prevent="deleteProblem(problem._id)">Delete</a>
             </td>
           </tr>
         </tbody>
@@ -124,13 +124,13 @@ export default {
 
 .problems-header .ui.header {
   margin-bottom: 6px;
-  font-size: 32px;
+  font-size: 35px;
 }
 
 .problems-subtitle {
   margin: 0;
-  color: #6b7280;
-  font-size: 14px;
+  color: #26282e;
+  font-size: 15px;
 }
 
 .problems-table {
@@ -148,7 +148,7 @@ export default {
   background: #f8fafc !important;
   color: #374151 !important;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 25px;
 }
 
 .problems-table tbody tr:hover {
@@ -166,27 +166,35 @@ export default {
 /* chỉnh độ rộng từng cột */
 .problems-table th:nth-child(1),
 .problems-table td:nth-child(1) {
-  width: 24%;
+  width: 22%;
 }
 
 .problems-table th:nth-child(2),
 .problems-table td:nth-child(2) {
-  width: 40%;
+  width: 38%;
 }
 
 .problems-table th:nth-child(3),
 .problems-table td:nth-child(3) {
-  width: 8%;
+  width: 12%;
   text-align: center;
 }
 
 .problems-table th:nth-child(4),
-.problems-table td:nth-child(4),
+.problems-table td:nth-child(4) {
+  width: 10%;
+  text-align: center;
+}
+
 .problems-table th:nth-child(5),
-.problems-table td:nth-child(5),
+.problems-table td:nth-child(5) {
+  width: 9%;
+  text-align: center;
+}
+
 .problems-table th:nth-child(6),
 .problems-table td:nth-child(6) {
-  width: 5%;
+  width: 9%;
   text-align: center;
 }
 
@@ -194,14 +202,14 @@ export default {
   font-weight: 600;
   color: #111827;
   white-space: nowrap;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .description-cell {
   line-height: 1.6;
   color: #374151;
   word-break: break-word;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .status-badge {
@@ -218,19 +226,25 @@ export default {
 .status-badge.accept {
   background: #e8f8ee;
   color: #1f8b4c;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .status-badge.pending {
   background: #fff4db;
   color: #b7791f;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .status-badge.denied {
   background: #fdecec;
   color: #c0392b;
-  font-size: 15px;
+  font-size: 17px;
+}
+
+.action-link {
+  font-size: 18px;
+  font-weight: 600;
+  width: 40px;
 }
 
 .problems-table a {

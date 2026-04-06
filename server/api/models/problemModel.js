@@ -20,7 +20,7 @@ const ProblemSchema = new Schema(
         },
         UserId :{
             type: String,
-            required: 'UserId cannot be blank' 
+            // required: 'UserId cannot be blank' 
         }
 
     },

@@ -18,7 +18,6 @@
 
 <script>
 import { api } from '../helpers/helpers';
-
 export default {
   name: 'submit-problem',
   data() {
@@ -45,7 +44,6 @@ export default {
     async submitProblem() {
       try {
         const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
-
         this.problem.Status = 'Pending';
         await api.createProblem(this.problem);
         this.flash('Problem submitted successfully!', 'success');
