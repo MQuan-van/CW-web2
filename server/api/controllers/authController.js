@@ -50,3 +50,11 @@ exports.getUser = async function(req, res) {
     res.status(500).json({ message: err.message });
   }
 };
+exports.getUsers = async function(req, res) {
+  try {
+    const users = await User.find({role: 'user'}); // Fetch only users with role 'user'
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

@@ -34,6 +34,11 @@ export const api = {
     const res = await axios.get(authURL + 'user/' + id);
     return res.data;
   }),
+  getUsers: handleError(async () => {
+    const res = await axios.get(authURL + 'users');
+    return res.data;
+  }),
+
   getProblems: handleError(async () => {
     const res = await axios.get(baseURL);
     return res.data;

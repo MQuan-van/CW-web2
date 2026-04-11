@@ -3,6 +3,7 @@
     <div v-if="showNavbar" class="ui inverted segment navbar">
       <div class="ui fluid container app-shell">
         <div class="ui large secondary inverted pointing menu app-menu">
+
           <router-link to="/problems" exact class="item">
             List of Problems
           </router-link>
@@ -10,6 +11,10 @@
           <router-link v-if="isAdmin" to="/problems/new" class="item">
             Add New Problem
           </router-link>
+
+          <router-link v-if="isAdmin" to="/users" class="item">
+            Manage Users
+          </router-link> 
 
           <!-- User thường -->
           <router-link v-else to="/submit-problem" class="item">

@@ -9,6 +9,7 @@ import Login from './views/Login.vue';
 import Register from './views/Register.vue';
 import Logout from './views/Logout.vue';
 import SubmitProblem from './views/SubmitProblem.vue';
+import User_Manage from './views/User_Manage.vue';
 
 Vue.use(Router);
 
@@ -42,7 +43,6 @@ const router = new Router({
       component: SubmitProblem,
       meta: { requiresAuth: true }
     },
-
     {
       path: '/problems/show/:id',
       name: 'show',
@@ -69,6 +69,12 @@ const router = new Router({
       path: '/logout',
       name: 'logout',
       component: Logout
+    },
+    {
+      path:'/users',
+      name:'users',
+      component : User_Manage,
+      meta: { requiresAuth: true, requiresAdmin: true }
     }
   ]
 });

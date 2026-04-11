@@ -9,5 +9,8 @@ module.exports = function(app) {
 
   app.route('/user/:id')
     .get(auth.getUser);
+
+  app.route('/users')
+    .get(auth.getUsers);
 };
 
