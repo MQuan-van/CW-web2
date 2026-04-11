@@ -50,10 +50,35 @@ exports.getUser = async function(req, res) {
     res.status(500).json({ message: err.message });
   }
 };
+// exports.getUsers = async function(req, res) {
+//   try {
+//     const users = await User.find({role: 'user'}); // Fetch only users with role 'user'
+//     res.json(users);
+//   } catch (err) {
+//     res.status(500).json({ message: err.message });
+//   }
+// };
 exports.getUsers = async function(req, res) {
   try {
-    const users = await User.find({role: 'user'}); // Fetch only users with role 'user'
-    res.json(users);
+    const users = await User.find(
+      { role: 'user' },
+      'fullName email role'
+    ).lean();
+
+    const problems = await Problem.find({}, 'Id UserId').lean();
+
+    const usersWithProblemCodes = users.map(user => {
+      const matchedProblems = problems.filter(
+        problem => String(problem.UserId) === String(user._id)
+      );
+
+      return {
+        ...user,
+        problemCodes: matchedProblems.map(problem => problem.Id)
+      };
+    });
+
+    res.json(usersWithProblemCodes);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

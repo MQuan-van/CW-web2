@@ -18,10 +18,10 @@ const ProblemSchema = new Schema(
             type: String,
             required: 'Status cannot be blank'
         },
-        UserId :{
-            type: String,
-            // required: 'UserId cannot be blank' 
-        }
+        // UserId :{
+        //     type: String,
+        //     // required: 'UserId cannot be blank' 
+        // }
 
     },
         { collection:'problem' }
