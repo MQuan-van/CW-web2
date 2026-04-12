@@ -7,10 +7,14 @@ const app = express();
 
 global.Problem = require('./api/models/problemModel');
 global.Users = require('./api/models/userModel');
+global.Message = require('./api/models/messageModel');
+
 const User = mongoose.model('Users');
 
 const routes = require('./api/routes/ProblemRoutes');
 const authRoutes = require('./api/routes/authRoutes');
+
+const messageRoutes = require('./api/routes/messageRoutes');
 
 mongoose.Promise = global.Promise;
 mongoose.connect('mongodb://localhost:27017/vocab-builder', {
@@ -23,10 +27,11 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
+app.use('/',messageRoutes);
 
 routes(app);
 authRoutes(app);
-
+// messageRoutes(app);
 async function fixUserRoles() {
   try {
     await User.updateMany(
@@ -67,7 +72,6 @@ async function ensureAdminAccount() {
 app.use((req, res) => {
   res.status(404).send({ url: `${req.originalUrl} not found` });
 });
-
 app.listen(port, async () => {
   console.log(`Server started on port ${port}`);
   await ensureAdminAccount();

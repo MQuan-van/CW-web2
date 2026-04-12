@@ -10,6 +10,10 @@ import Register from './views/Register.vue';
 import Logout from './views/Logout.vue';
 import SubmitProblem from './views/SubmitProblem.vue';
 import User_Manage from './views/User_Manage.vue';
+import ContactAdmin from './views/ContactAdmin.vue';
+import AdminMessages from './views/AdminMessages.vue';
+import AdminMessageDetail from './views/AdminMessageDetail.vue';
+import MyMessages from './views/MyMessages.vue';
 
 Vue.use(Router);
 
@@ -75,7 +79,29 @@ const router = new Router({
       name:'users',
       component : User_Manage,
       meta: { requiresAuth: true, requiresAdmin: true }
-    }
+    },
+    // Messaging routes
+    {
+      path: '/contact-admin',
+      name: 'contact-admin',
+      component: ContactAdmin,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin/messages',
+      name: 'admin-messages',
+      component: AdminMessages
+    },
+    {
+      path: '/my-messages',
+      name: 'my-messages',
+      component: MyMessages
+    },
+    {
+      path: '/admin/messages/:id',
+      name: 'admin-message-detail',
+      component: AdminMessageDetail
+    },
   ]
 });
 

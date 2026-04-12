@@ -3,7 +3,7 @@
     <div v-if="showNavbar" class="ui inverted segment navbar">
       <div class="ui fluid container app-shell">
         <div class="ui large secondary inverted pointing menu app-menu">
-
+          
           <router-link to="/problems" exact class="item">
             List of Problems
           </router-link>
@@ -15,11 +15,25 @@
           <router-link v-if="isAdmin" to="/users" class="item">
             Manage Users
           </router-link> 
+          
+          <router-link v-if="isAdmin" to="/admin/messages" class="item">
+            Admin Messages  
+          </router-link>
+
 
           <!-- User thường -->
           <router-link v-else to="/submit-problem" class="item">
             Submit New Problem
           </router-link>
+
+          <router-link v-if="!isAdmin" to="/contact-admin" class="item">
+            Contact Admin   
+          </router-link>
+
+          <router-link v-if="!isAdmin" to="/my-messages" class="item nav-item">
+            My Messages
+          </router-link>
+
           <div class ="right menu nav-right"> 
             <div class = "item user-fullname" v-if="user && user.fullName">
               {{ user.fullName }}
@@ -41,6 +55,7 @@
 </template>
 
 <script>
+import { RouterLink } from 'vue-router';
 import router from './router';
 export default {
   name: 'app',

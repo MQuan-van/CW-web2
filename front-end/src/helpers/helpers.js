@@ -77,4 +77,31 @@ export const api = {
       }).then(res => res.json());
     return res;
   }),
+  // Message API
+  createMessage: handleError(async payload => {
+  const res = await axios.post(authURL + 'messages', payload);
+  return res.data;
+}),
+
+getMessages: handleError(async () => {
+  const res = await axios.get(authURL + 'messages');
+  return res.data;
+}),
+
+getMyMessages: handleError(async userId => {
+  const res = await axios.get(authURL + 'messages/my/' + userId);
+  return res.data;
+}),
+
+getMessageById: handleError(async id => {
+  const res = await axios.get(authURL + 'messages/' + id);
+  return res.data;
+}),
+
+replyMessage: handleError(async payload => {
+  const res = await axios.put(authURL + 'messages/' + payload.id + '/reply', {
+    reply: payload.reply
+  });
+  return res.data;
+}),
 };

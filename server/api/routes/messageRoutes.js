@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const messageController = require('../controllers/messageController');
+
+router.post('/messages', messageController.createMessage);
+router.get('/messages', messageController.getMessages);
+router.get('/messages/my/:userId', messageController.getMyMessages);
+router.get('/messages/:id', messageController.getMessageById);
+router.put('/messages/:id/reply', messageController.replyMessage);
+
+module.exports = router;
